@@ -126,6 +126,27 @@ footer .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.
 #bar a{background:#211c12;color:var(--gold);padding:9px 20px;border-radius:30px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
 .rev{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}
 .rev.v{opacity:1;transform:none}
+.sld{position:relative;height:min(74vh,660px);border-radius:22px;overflow:hidden;box-shadow:0 34px 90px #000b;border:1px solid #d9b96e44;background:#000}
+.stage,.sd{position:absolute;inset:0}
+.sd{opacity:0;transition:opacity 1.2s}
+.sd.a{opacity:1}
+.sd .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.2)}
+.sd img{position:relative;width:100%;height:100%;object-fit:contain;transform:scale(1);transition:transform 8s linear}
+.sd.a img{transform:scale(1.07)}
+.sld:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#000a 100%);pointer-events:none}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:54px;height:54px;border-radius:50%;border:1px solid #d9b96e99;background:#211c1266;backdrop-filter:blur(8px);color:var(--gold);font-size:2rem;line-height:1;cursor:pointer;transition:.25s;padding-bottom:5px}
+.ar:hover{background:var(--gold);color:#211c12}
+.ar.l{left:18px}.ar.r{right:18px}
+.cap{position:absolute;left:28px;bottom:26px;z-index:3;display:flex;flex-direction:column;gap:2px}
+.cap span{font-size:.72rem;letter-spacing:.3em;color:var(--gold)}
+.cap b{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:600;font-style:italic}
+.pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff22;z-index:3}
+.pg i{display:block;height:100%;width:0;background:var(--gold)}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:16px 4px 6px;scrollbar-width:none;justify-content:center;position:relative}
+.thumbs button{flex:0 0 auto;width:74px;height:74px;border-radius:12px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer;opacity:.5;transition:.3s}
+.thumbs button:hover{opacity:.85}
+.thumbs button.a{opacity:1;border-color:var(--gold);transform:translateY(-4px)}
+@media(max-width:800px){.sld{height:64vh;border-radius:16px}.ar{width:42px;height:42px;font-size:1.6rem}.ar.l{left:10px}.ar.r{right:10px}.cap{left:18px;bottom:18px}.thumbs{justify-content:flex-start}.thumbs button{width:60px;height:60px}}
 @media(max-width:800px){
  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(33,28,18,.97);padding:20px 26px;gap:16px}
  nav ul.o{display:flex}#burger{display:block}
@@ -194,7 +215,7 @@ footer .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.
  <div class="wrap">
   <span class="ey">Entra por los ojos</span>
   <h2>Galería</h2><div class="line"></div>
-  <div class="gal" id="gal"></div>
+  <div class="sld rev" id="sld"><div class="stage" id="stage"></div><button class="ar l" id="gp" aria-label="Anterior">‹</button><button class="ar r" id="gn" aria-label="Siguiente">›</button><div class="cap"><span id="gc"></span><b id="gt"></b></div><div class="pg"><i id="gpr"></i></div></div><div class="thumbs" id="thumbs"></div>
  </div>
 </section>
 
@@ -248,7 +269,6 @@ footer .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.
 <footer><div class="lg">nexo</div><p>Restaurante &amp; Lounge Bar · Majadahonda</p><p style="margin-top:10px;font-size:.74rem">Propuesta de web de muestra · Lace</p></footer>
 <a class="fab" target="_blank" rel="noopener" href="https://wa.me/34681877248" aria-label="WhatsApp">💬</a>
 <div id="bar"><span id="bt"></span><a href="#reservas">Reservar</a></div>
-<div id="lb"><button class="x">×</button><button class="pv">‹</button><img alt=""><button class="nx">›</button></div>
 
 <script>
 var WA="34681877248",CDN="https://cdn.thefork.com/tf-lab/image/upload/",R="restaurant/93a5df58-4751-4897-93d3-096d800453d1/";
@@ -292,14 +312,20 @@ function sel(){var o=[],tot=0,n=0;C.forEach(function(c,a){c.i.forEach(function(i
 function upd(){var s=sel();$("bar").classList.toggle("o",s.n>0);$("bt").textContent=s.n+(s.n===1?" plato":" platos")+" · "+eur(s.tot);
  var b=$("sum");if(s.n){b.style.display="block";b.innerHTML="<b>Tu mesa:</b> "+s.o.join(", ")+"<br><b>Total aprox.: "+eur(s.tot)+"</b> · ≈ "+eur(s.tot/people)+" por persona"}else b.style.display="none"}
 draw();
-// galería
-var gh="",alts=["Entrantes de Nexo","Ensalada de la casa","Tomate rosa","Jamón","Producto del mar a la plancha","Alcachofas","Tostas con huevo","Gildas y aceitunas","Jamón ibérico"];
-PH.forEach(function(p,i){gh+='<div data-i="'+i+'" role="img" aria-label="'+alts[i]+'" style="background-image:url('+im(p,700)+')"></div>'});$("gal").innerHTML=gh;
-var li=0;function lb(i){li=(i+PH.length)%PH.length;$("lb").querySelector("img").src=im(PH[li],1600);$("lb").classList.add("o")}
-$("gal").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null)lb(+i)};
-$("lb").querySelector(".x").onclick=function(){$("lb").classList.remove("o")};
-$("lb").querySelector(".pv").onclick=function(){lb(li-1)};$("lb").querySelector(".nx").onclick=function(){lb(li+1)};
-document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("o"))return;if(e.key==="Escape")$("lb").classList.remove("o");if(e.key==="ArrowLeft")lb(li-1);if(e.key==="ArrowRight")lb(li+1)});
+// galería slider
+var CAP=["Entrantes","Ensalada de la casa","Tomate rosa","Jamón al corte","Del mar a la plancha","Alcachofas","Tostas con huevo","Gildas y aceitunas","Jamón ibérico"],gi=0,gtm,N=PH.length,st=$("stage"),th=$("thumbs"),sh="",tb="";
+PH.forEach(function(p,i){sh+='<div class="sd"><div class="bg" style="background-image:url('+im(p,500)+')"></div><img alt="'+CAP[i]+'" '+(i?'loading="lazy" ':'')+'src="'+im(p,1400)+'"></div>';tb+='<button data-i="'+i+'" style="background-image:url('+im(p,160)+')" aria-label="'+CAP[i]+'"></button>'});
+st.innerHTML=sh;th.innerHTML=tb;
+function show(i){gi=(i+N)%N;[].forEach.call(st.children,function(x,j){x.classList.toggle("a",j===gi)});[].forEach.call(th.children,function(x,j){x.classList.toggle("a",j===gi)});
+ $("gc").textContent=("0"+(gi+1)).slice(-2)+" / "+("0"+N).slice(-2);$("gt").textContent=CAP[gi];
+ var pr=$("gpr");pr.style.transition="none";pr.style.width="0";void pr.offsetWidth;pr.style.transition="width 6s linear";pr.style.width="100%";
+ th.scrollTo({left:th.children[gi].offsetLeft-th.clientWidth/2+37,behavior:"smooth"});
+ clearTimeout(gtm);gtm=setTimeout(function(){show(gi+1)},6000)}
+$("gp").onclick=function(){show(gi-1)};$("gn").onclick=function(){show(gi+1)};
+th.onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null)show(+i)};
+var tx0=0;$("sld").addEventListener("touchstart",function(e){tx0=e.touches[0].clientX},{passive:true});
+$("sld").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx0;if(Math.abs(dx)>40)show(gi+(dx<0?1:-1))},{passive:true});
+show(0);
 // horario
 var H={0:[10,17],1:[8,17],2:[8,24],3:[8,24],4:[8,24],5:[8,24],6:[10,24]};
 var DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
