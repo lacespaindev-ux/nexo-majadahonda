@@ -4,218 +4,332 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexo Majadahonda · Restaurante & Lounge Bar</title>
-<meta name="description" content="Nexo Majadahonda, restaurante y lounge bar en C. Salvador Dalí 7. Menú del día, carta, copas y cenas. Reserva tu mesa.">
+<meta name="description" content="Nexo Majadahonda: cocina de fusión, gildas, empanadas, picaña brasileña y menú del día por 15 €. C. Salvador Dalí 7. Reserva tu mesa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#2b2519;--bg2:#352e20;--card:#3d3525;--gold:#d4b46a;--gold2:#a98b45;--txt:#f1e9d6;--mut:#b9ad90}
+:root{--bg:#211c12;--bg2:#2b2519;--card:#352e20;--gold:#d9b96e;--gold2:#a98b45;--txt:#f3ecdb;--mut:#bdb293}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.02em}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.02em}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;transition:.3s}
-nav.s{background:rgba(43,37,25,.94);backdrop-filter:blur(8px);box-shadow:0 2px 20px #0006}
-nav .logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-style:italic;color:var(--gold);letter-spacing:.08em}
-nav ul{display:flex;gap:26px;list-style:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
-nav ul a:hover{color:var(--gold)}
-.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:12px 28px;border-radius:40px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:none;font-family:inherit;transition:.25s}
-.btn:hover,.btn.f{background:var(--gold);color:#2b2519}
-.btn.f:hover{background:#e6cb88}
+img{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px 26px;transition:.35s}
+nav.s{background:rgba(33,28,18,.92);backdrop-filter:blur(10px);box-shadow:0 2px 24px #0007;padding:10px 26px}
+nav .lg{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-style:italic;color:var(--gold);letter-spacing:.06em}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+nav ul a{position:relative;padding:4px 0}
+nav ul a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s}
+nav ul a:hover:after{width:100%}
 #burger{display:none;background:none;border:0;color:var(--gold);font-size:1.9rem;cursor:pointer}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 22px 60px;position:relative;background:radial-gradient(ellipse at 50% 30%,#4a3f29 0%,var(--bg) 70%)}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,#d4b46a08 46px 47px);pointer-events:none}
-.hero .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(5.5rem,22vw,10rem);line-height:1;color:var(--gold);letter-spacing:.04em;text-shadow:0 6px 40px #0008;animation:in 1.4s both}
-.hero h1{font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:14px;font-weight:400;animation:in 1.4s .3s both}
-.hero p.t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,4.4vw,2.6rem);margin:26px 0 34px;max-width:680px;animation:in 1.4s .5s both}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:in 1.4s .7s both}
-@keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-#open{display:inline-flex;align-items:center;gap:9px;margin-top:34px;font-size:.85rem;letter-spacing:.1em;padding:8px 18px;border-radius:30px;background:#0003;animation:in 1.4s .9s both}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:13px 30px;border-radius:40px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;background:none;font-family:inherit;transition:.25s}
+.btn:hover{background:var(--gold);color:#211c12}
+.btn.f{background:var(--gold);color:#211c12;font-weight:500}
+.btn.f:hover{background:#efd493;transform:translateY(-2px)}
+.hero{height:100vh;min-height:620px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 22px 60px;overflow:hidden}
+.sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s;transform:scale(1.04)}
+.sl.a{opacity:1;animation:kb 11s linear forwards}
+@keyframes kb{to{transform:scale(1.17)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#211c12cc 0%,#211c1288 40%,#211c12ee 100%);z-index:1}
+.hero>*:not(.sl){position:relative;z-index:2}
+.hero .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(6rem,24vw,11.5rem);line-height:.95;color:var(--gold);letter-spacing:.03em;text-shadow:0 8px 50px #000a;animation:in 1.5s both}
+.hero h1{font-size:clamp(.85rem,2.4vw,1.2rem);letter-spacing:.42em;text-transform:uppercase;color:var(--txt);margin-top:8px;font-weight:400;animation:in 1.5s .25s both}
+.hero .t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.5rem,4vw,2.4rem);margin:22px 0 32px;animation:in 1.5s .45s both}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:in 1.5s .65s both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#open{display:inline-flex;align-items:center;gap:9px;margin-top:30px;font-size:.82rem;letter-spacing:.1em;padding:8px 18px;border-radius:30px;background:#0006;backdrop-filter:blur(6px);animation:in 1.5s .85s both}
 #open i{width:9px;height:9px;border-radius:50%;background:#888}
 #open.on i{background:#6fcf6f;box-shadow:0 0 10px #6fcf6f;animation:p 1.6s infinite}
 #open.off i{background:#d9695f}
 @keyframes p{50%{opacity:.35}}
-section{padding:92px 0}
-.sec h2{font-size:clamp(2rem,5vw,3.1rem);text-align:center;color:var(--gold)}
-.sec .sub{text-align:center;color:var(--mut);margin:8px auto 46px;max-width:540px}
+.scroll{position:absolute;bottom:22px;left:50%;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);z-index:2;animation:sc 2s infinite}
+@keyframes sc{50%{transform:translateY(8px);opacity:.4}}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid #d9b96e33;padding:16px 0;background:var(--bg2)}
+.tick div{display:inline-block;animation:mq 38s linear infinite;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.55rem;color:var(--gold)}
+.tick span{margin:0 26px}.tick b{color:var(--mut);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.sec h2{font-size:clamp(2.2rem,5.5vw,3.4rem);text-align:center;color:var(--gold)}
+.ey{display:block;text-align:center;font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .line{width:60px;height:1px;background:var(--gold);margin:16px auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid #d4b46a22;border-radius:14px;padding:30px 26px;transition:.3s}
-.card:hover{transform:translateY(-6px);border-color:var(--gold)}
-.card .ic{font-size:2rem;margin-bottom:10px}
-.card h3{font-size:1.5rem;color:var(--gold);margin-bottom:6px}
-.card p{color:var(--mut);font-size:.95rem}
+.sub{text-align:center;color:var(--mut);margin:8px auto 40px;max-width:560px}
 .alt{background:var(--bg2)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
-.about img{width:100%;border-radius:14px;box-shadow:0 20px 50px #0007;aspect-ratio:3/4;object-fit:cover;object-position:center 40%}
-.about p{color:var(--mut);margin-bottom:16px}
-.about h2{text-align:left}
-.rating{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
-.big{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+.stat{padding:26px 10px;border:1px solid #d9b96e22;border-radius:16px;background:var(--card)}
+.stat .n{font-family:'Cormorant Garamond',serif;font-size:3.6rem;color:var(--gold);line-height:1}
+.stat small{display:block;color:var(--mut);font-size:.8rem;letter-spacing:.1em;margin-top:6px}
+.mdd{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--gold);border-radius:20px;overflow:hidden;margin-bottom:46px;background:var(--card)}
+.mdd .ph{background-size:cover;background-position:center;min-height:260px}
+.mdd .bd{padding:38px 34px}
+.mdd .pr{font-family:'Cormorant Garamond',serif;font-size:4.4rem;color:var(--gold);line-height:1}
+.mdd h3{font-size:2rem;color:var(--txt)}
+.mdd p{color:var(--mut);margin:8px 0 18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid #d9b96e55;color:var(--mut);padding:9px 20px;border-radius:30px;font:inherit;font-size:.8rem;letter-spacing:.1em;cursor:pointer;white-space:nowrap;transition:.25s}
+.tabs button.a,.tabs button:hover{background:var(--gold);color:#211c12;border-color:var(--gold)}
+#q{max-width:340px;margin:8px auto 26px;display:block;text-align:center}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px;max-width:960px;margin:0 auto}
+.it{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #d9b96e1f}
+.it .nm{font-size:1.02rem}
+.it .dt{flex:1;border-bottom:1px dotted #d9b96e55;margin:0 4px;transform:translateY(5px)}
+.it .pr{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px;min-width:84px;justify-content:flex-end}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;font-size:1.1rem;line-height:1;transition:.2s}
+.qty button:hover{background:var(--gold);color:#211c12}
+.qty span{min-width:16px;text-align:center;color:var(--gold)}
+.qty.z button:first-child,.qty.z span{visibility:hidden}
+.note{text-align:center;color:var(--mut);font-size:.78rem;margin-top:26px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
+.gal div{background-size:cover;background-position:center;border-radius:12px;cursor:zoom-in;overflow:hidden;position:relative}
+.gal div:after{content:"";position:absolute;inset:0;background:#d9b96e;opacity:0;transition:.3s;mix-blend-mode:soft-light}
+.gal div:hover:after{opacity:.35}
+.gal div:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal div:nth-child(4){grid-row:span 2}
+.gal div:nth-child(7){grid-column:span 2}
+.gal div{transition:transform .5s}
+.gal div:hover{transform:scale(1.02)}
+#lb{position:fixed;inset:0;background:#000e;z-index:50;display:none;align-items:center;justify-content:center}
+#lb.o{display:flex}
+#lb img{max-width:92vw;max-height:86vh;border-radius:10px}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:16px}
+#lb .x{top:6px;right:10px}#lb .pv{left:6px}#lb .nx{right:6px}
+.rating{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:34px}
 .stars{color:var(--gold);letter-spacing:4px}
-.bars{min-width:240px}
-.bars div{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--mut);margin:3px 0}
-.bars b{flex:1;height:7px;background:#0004;border-radius:5px;overflow:hidden}
-.bars b i{display:block;height:100%;width:0;background:var(--gold);transition:width 1.4s}
-.rv{position:relative;min-height:190px;max-width:720px;margin:0 auto;text-align:center}
-.rv blockquote{position:absolute;inset:0;opacity:0;transition:opacity .8s;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.8rem);font-style:italic}
-.rv blockquote.a{opacity:1}
-.rv cite{display:block;margin-top:16px;font-family:'Outfit';font-size:.8rem;font-style:normal;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.rv{position:relative;min-height:200px;max-width:740px;margin:0 auto;text-align:center}
+.rv blockquote{position:absolute;inset:0;opacity:0;transition:opacity .8s;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.85rem);font-style:italic;pointer-events:none}
+.rv blockquote.a{opacity:1;pointer-events:auto}
+.rv cite{display:block;margin-top:16px;font-family:'Outfit';font-size:.78rem;font-style:normal;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
 .dots{display:flex;justify-content:center;gap:9px;margin-top:10px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d4b46a44;cursor:pointer}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d9b96e44;cursor:pointer}
 .dots button.a{background:var(--gold)}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-form{background:var(--card);border:1px solid #d4b46a33;border-radius:16px;padding:30px}
-label{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-input,select{width:100%;background:#0003;border:1px solid #d4b46a44;border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;color-scheme:dark}
+.res{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+form{background:var(--card);border:1px solid #d9b96e33;border-radius:18px;padding:30px}
+label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;background:#0003;border:1px solid #d9b96e44;border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;color-scheme:dark}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .step{display:flex;align-items:center;gap:14px}
 .step button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.3rem;cursor:pointer}
 .step span{font-family:'Cormorant Garamond',serif;font-size:2rem;min-width:36px;text-align:center}
-form .btn{width:100%;margin-top:22px;text-align:center}
-.hours li{display:flex;justify-content:space-between;list-style:none;padding:10px 0;border-bottom:1px solid #d4b46a22}
+form .btn{width:100%;margin-top:20px;text-align:center}
+#sum{margin-top:18px;padding:14px;border:1px dashed #d9b96e66;border-radius:12px;font-size:.88rem;color:var(--mut);display:none}
+#sum b{color:var(--gold);font-weight:500}
+.hours li{display:flex;justify-content:space-between;list-style:none;padding:10px 0;border-bottom:1px solid #d9b96e22}
 .hours li.today{color:var(--gold);font-weight:500}
-iframe{width:100%;height:340px;border:0;border-radius:14px;filter:grayscale(.6) invert(.9) hue-rotate(160deg) contrast(.9);margin-top:24px}
-footer{text-align:center;padding:44px 22px;color:var(--mut);font-size:.85rem;border-top:1px solid #d4b46a22}
-footer .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--gold)}
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 20px #0006}
-.rev{opacity:0;transform:translateY(30px);transition:1s}
+iframe{width:100%;height:360px;border:0;border-radius:16px;filter:grayscale(.6) invert(.9) hue-rotate(160deg) contrast(.9);margin-top:26px}
+footer{text-align:center;padding:50px 22px 90px;color:var(--mut);font-size:.85rem;border-top:1px solid #d9b96e22}
+footer .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--gold)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 20px #0006}
+#bar{position:fixed;left:50%;bottom:18px;z-index:41;transform:translate(-50%,120px);background:var(--gold);color:#211c12;padding:12px 14px 12px 24px;border-radius:40px;display:flex;align-items:center;gap:18px;box-shadow:0 10px 36px #000a;transition:.4s;font-weight:500;white-space:nowrap}
+#bar.o{transform:translate(-50%,0)}
+#bar a{background:#211c12;color:var(--gold);padding:9px 20px;border-radius:30px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.rev{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}
 .rev.v{opacity:1;transform:none}
 @media(max-width:800px){
- nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(43,37,25,.97);padding:20px 22px;gap:16px}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(33,28,18,.97);padding:20px 26px;gap:16px}
  nav ul.o{display:flex}#burger{display:block}
- .about,.res{grid-template-columns:1fr}.about img{aspect-ratio:4/3}.about h2{text-align:center}
- .rv{min-height:250px}
+ .mdd,.res,.menu{grid-template-columns:1fr}.mdd .ph{min-height:200px}
+ .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+ .gal div:nth-child(1){grid-column:span 2;grid-row:span 2}.gal div:nth-child(7){grid-column:span 1}.gal div:nth-child(4){grid-row:span 1}
+ .rv{min-height:270px}
+ .tabs{justify-content:flex-start;flex-wrap:nowrap}
+ .fab{bottom:84px}
 }
 </style>
 </head>
 <body>
 <nav id="nav">
- <a href="#top" class="logo">nexo</a>
+ <a href="#top" class="lg">nexo</a>
  <button id="burger" aria-label="Menú">☰</button>
- <ul id="menu">
-  <li><a href="#lugar">El local</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#contacto">Dónde</a></li>
- </ul>
+ <ul id="menu"><li><a href="#carta">Carta</a></li><li><a href="#galeria">Galería</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#contacto">Dónde</a></li></ul>
 </nav>
 
 <header class="hero" id="top">
- <div class="logo">nexo</div>
+ <div id="slides"></div>
+ <div class="lg">nexo</div>
  <h1>Majadahonda · Restaurante &amp; Lounge Bar</h1>
  <p class="t">Donde los sabores se encuentran</p>
- <div class="cta"><a class="btn f" href="#reservas">Reservar mesa</a><a class="btn" href="#lugar">Descubre Nexo</a></div>
+ <div class="cta"><a class="btn f" href="#reservas">Reservar mesa</a><a class="btn" href="#carta">Ver la carta</a></div>
  <div id="open"><i></i><span>Comprobando horario…</span></div>
+ <div class="scroll"></div>
 </header>
 
-<section class="sec" id="lugar">
+<div class="tick"><div id="tk"></div></div>
+
+<section class="sec" id="datos">
  <div class="wrap">
-  <h2>Cocina, copas y buen ambiente</h2><div class="line"></div>
-  <p class="sub">Un rincón en Majadahonda para comer, cenar o tomar algo, con trato cercano.</p>
-  <div class="grid">
-   <div class="card rev"><div class="ic">🍽️</div><h3>Menú del día</h3><p>Elaborado con ingredientes frescos y de temporada, de lunes a viernes.</p></div>
-   <div class="card rev"><div class="ic">🥩</div><h3>Carta</h3><p>De la picaña al plato del día: producto cuidado y raciones generosas.</p></div>
-   <div class="card rev"><div class="ic">🍸</div><h3>Lounge bar</h3><p>Copas y gin-tonics para alargar la sobremesa o empezar la noche.</p></div>
-   <div class="card rev"><div class="ic">👯</div><h3>Cenas en grupo</h3><p>Celebraciones y cenas con amigas o familia: reserva y nosotros nos encargamos.</p></div>
+  <div class="stats">
+   <div class="stat rev"><div class="n" data-c="8.6" data-d="1">0</div><small>★ EN THEFORK · 42 OPINIONES</small></div>
+   <div class="stat rev"><div class="n" data-c="4.5" data-d="1">0</div><small>★ EN GOOGLE · 38 RESEÑAS</small></div>
+   <div class="stat rev"><div class="n" data-c="25" data-d="0">0</div><small>€ PRECIO MEDIO POR PERSONA</small></div>
+   <div class="stat rev"><div class="n" data-c="15" data-d="0">0</div><small>€ MENÚ DEL DÍA, DE LUNES A VIERNES</small></div>
   </div>
  </div>
 </section>
 
-<section class="alt sec">
- <div class="wrap about">
-  <img class="rev" alt="Interior de Nexo" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R5iuVl8g8jpMS2ErPT-YVAYfaXaYpQ4Rkdq9W9GOF0c4eNWT_oDKFGDVtsrFGkkfWqOjeeN2X2pESXxaZfU1O02iOKkSJSEcLYctQRRAeC0cYSFLnfrRuVP86TWYSe6pHsq0yxJFWF3YOW=w900">
-  <div class="rev">
-   <h2>Hecho con cariño</h2><div class="line" style="margin-left:0"></div>
-   <p>Nexo es un restaurante familiar de Majadahonda llevado por mujeres. Aquí lo importante es que te sientas como en casa.</p>
-   <p>Quienes nos visitan lo dicen mejor que nadie: se nota la dedicación en cada detalle, de la cocina al servicio.</p>
-   <a class="btn" href="#opiniones">Lo que dicen de nosotros</a>
+<section class="alt sec" id="carta">
+ <div class="wrap">
+  <span class="ey">Cocina de fusión</span>
+  <h2>Nuestra carta</h2><div class="line"></div>
+  <p class="sub">Toca el + en lo que te apetezca y ve armando tu mesa. Te calculamos el total y lo mandas por WhatsApp junto a la reserva.</p>
+  <div class="mdd rev">
+   <div class="ph" id="mph"></div>
+   <div class="bd">
+    <span class="ey" style="text-align:left">De lunes a viernes</span>
+    <h3>Menú del día</h3>
+    <div class="pr">15 €</div>
+    <p>Primer plato + segundo plato + bebida + postre o café. Ingredientes frescos y de temporada.</p>
+    <a class="btn f" href="#reservas">Reservar para comer</a>
+   </div>
   </div>
+  <div class="tabs" id="tabs"></div>
+  <input id="q" placeholder="Buscar un plato…" type="search">
+  <div class="menu" id="panel"></div>
+  <p class="note">Carta orientativa (actualizada en septiembre de 2026). Los precios y la disponibilidad pueden variar en el local.</p>
  </div>
 </section>
 
-<section class="sec" id="opiniones">
+<section class="sec" id="galeria">
  <div class="wrap">
+  <span class="ey">Entra por los ojos</span>
+  <h2>Galería</h2><div class="line"></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="alt sec" id="opiniones">
+ <div class="wrap">
+  <span class="ey">Lo dicen quienes vienen</span>
   <h2>Opiniones</h2><div class="line"></div>
-  <div class="rating rev">
-   <div style="text-align:center"><div class="big">4,5</div><div class="stars">★★★★★</div><small>38 reseñas en Google</small></div>
-   <div class="bars" id="bars"></div>
-  </div>
+  <div class="rating rev"><div style="text-align:center"><div class="serif" style="font-size:3.6rem;color:var(--gold);line-height:1">8,6<small style="font-size:1.4rem">/10</small></div><div style="font-size:.8rem;color:var(--mut)">THEFORK · Comida 8,8 · Servicio 9,2 · Ambiente 7,7</div></div></div>
   <div class="rv" id="rv">
    <blockquote class="a">“Una cena de 10. La atención fue fabulosa, la comida muy rica y el ambiente perfecto. Los dueños, encantadores y muy atentos.”<cite>Paloma S. · Google</cite></blockquote>
-   <blockquote>“La comida estupenda, el servicio súper amable, especialmente Dani. Muy recomendable para comer bien y estar a gusto.”<cite>Fuensanta M. · Google</cite></blockquote>
-   <blockquote>“Con el descuento la calidad-precio es muy buena. La comida está bastante bien y los platos son de buen tamaño.”<cite>Luis Miguel M. · Google</cite></blockquote>
-   <blockquote>“Se nota el cariño y la dedicación que ponen en cada detalle.”<cite>Cliente · Google</cite></blockquote>
+   <blockquote>“Camarero top, servicio muy rápido, cercano y correcto. La comida muy rica y el menú del día muy bueno.”<cite>Alex A. · TheFork</cite></blockquote>
+   <blockquote>“Muy buena relación calidad-precio. Atención excelente.”<cite>Antonio G. · TheFork</cite></blockquote>
+   <blockquote>“Muy bien preparada y presentada. Atención de Alejandro, excelente. Muy buen café.”<cite>Fernando B. · TheFork</cite></blockquote>
+   <blockquote>“La comida estupenda, el servicio súper amable, especialmente Dani.”<cite>Fuensanta M. · Google</cite></blockquote>
   </div>
   <div class="dots" id="dots"></div>
  </div>
 </section>
 
-<section class="alt sec" id="reservas">
+<section class="sec" id="reservas">
  <div class="wrap">
+  <span class="ey">Te esperamos</span>
   <h2>Reserva tu mesa</h2><div class="line"></div>
-  <p class="sub">Rellena y te abrimos WhatsApp con el mensaje listo. O reserva en TheFork.</p>
+  <p class="sub">Rellena y te abrimos WhatsApp con el mensaje listo. También puedes reservar en TheFork (hasta -30% según disponibilidad).</p>
   <div class="res">
    <form id="f" class="rev">
     <label>Nombre</label><input id="n" placeholder="Tu nombre" required>
-    <div class="row"><div><label>Fecha</label><input id="d" type="date" required></div>
-    <div><label>Hora</label><select id="h"></select></div></div>
+    <div class="row"><div><label>Fecha</label><input id="d" type="date" required></div><div><label>Hora</label><select id="h"></select></div></div>
     <label>Personas</label>
     <div class="step"><button type="button" id="m">−</button><span id="c">2</span><button type="button" id="p">+</button></div>
+    <div id="sum"></div>
     <button class="btn f" type="submit">Reservar por WhatsApp</button>
-    <a class="btn" style="width:100%;margin-top:12px;text-align:center" target="_blank" rel="noopener" href="https://thefork.es/restaurante/restaurante-nexo-majadahonda-r869837">Reservar en TheFork</a>
+    <a class="btn" style="display:block;margin-top:12px;text-align:center" target="_blank" rel="noopener" href="https://www.thefork.es/restaurante/restaurante-nexo-majadahonda-r869837">Reservar en TheFork</a>
    </form>
-   <div class="rev">
-    <h3 style="font-size:1.7rem;color:var(--gold);margin-bottom:8px">Horario</h3>
-    <ul class="hours" id="hrs"></ul>
-   </div>
+   <div class="rev"><h3 style="font-size:1.8rem;color:var(--gold);margin-bottom:8px">Horario</h3><ul class="hours" id="hrs"></ul></div>
   </div>
  </div>
 </section>
 
-<section class="sec" id="contacto">
+<section class="alt sec" id="contacto">
  <div class="wrap" style="text-align:center">
+  <span class="ey">Visítanos</span>
   <h2>Dónde estamos</h2><div class="line"></div>
   <p>C. Salvador Dalí, 7 · 28222 Majadahonda (Madrid)</p>
-  <p style="margin:10px 0 20px"><a href="tel:+34681877248" style="color:var(--gold)">681 87 72 48</a> · <a href="mailto:info@nexo-restaurante.com" style="color:var(--gold)">info@nexo-restaurante.com</a></p>
+  <p style="margin:10px 0 22px"><a href="tel:+34681877248" style="color:var(--gold)">681 87 72 48</a> · <a href="mailto:info@nexo-restaurante.com" style="color:var(--gold)">info@nexo-restaurante.com</a></p>
   <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Restaurante+Nexo+Majadahonda,+Calle+Salvador+Dali+7,+Majadahonda">Cómo llegar</a>
   <iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Restaurante+Nexo+Majadahonda,+Calle+Salvador+Dali+7,+Majadahonda&output=embed"></iframe>
  </div>
 </section>
 
-<footer><div class="logo">nexo</div><p>Restaurante &amp; Lounge Bar · Majadahonda</p><p style="margin-top:10px;font-size:.75rem">Propuesta de web de muestra · Lace</p></footer>
+<footer><div class="lg">nexo</div><p>Restaurante &amp; Lounge Bar · Majadahonda</p><p style="margin-top:10px;font-size:.74rem">Propuesta de web de muestra · Lace</p></footer>
 <a class="fab" target="_blank" rel="noopener" href="https://wa.me/34681877248" aria-label="WhatsApp">💬</a>
+<div id="bar"><span id="bt"></span><a href="#reservas">Reservar</a></div>
+<div id="lb"><button class="x">×</button><button class="pv">‹</button><img alt=""><button class="nx">›</button></div>
 
 <script>
-var WA="34681877248";
+var WA="34681877248",CDN="https://cdn.thefork.com/tf-lab/image/upload/",R="restaurant/93a5df58-4751-4897-93d3-096d800453d1/";
+function im(p,w){return CDN+"w_"+w+",c_limit,q_auto,f_auto/"+p}
+var PH=["07fde8fc-20b7-42af-a516-5ff28811c0ea","b5d54fcf-47d1-423b-bf67-d30bc27aacb9","0946155f-2686-4a65-ab1c-eb9df7b3e8f9","d7126eeb-23c6-46b3-9c90-7abb44a0b41b","0532acb5-1bf7-45b3-a935-7498a6d08fe9","7f792abd-9cea-4db6-9977-b4901a42454e","64e04792-0ca8-4183-98b9-7f3ec4b2e667","33a169d5-59d8-46e0-959d-81f338d5ca28","82983827-9a86-41fe-a226-2136f371c3f3"].map(function(x){return R+x+".jpg"});
+function eur(n){return n.toFixed(2).replace(".",",").replace(",00","")+" €"}
+var $=function(i){return document.getElementById(i)};
+// hero slides
+var HS=[2,0,6,8],sl=[];
+HS.forEach(function(i,k){var d=document.createElement("div");d.className="sl"+(k?"":" a");d.style.backgroundImage="url("+im(PH[i],1600)+")";$("slides").appendChild(d);sl.push(d)});
+var si=0;setInterval(function(){sl[si].classList.remove("a");si=(si+1)%sl.length;sl[si].classList.add("a")},6500);
+$("mph").style.backgroundImage="url("+im(PH[1],900)+")";
+// ticker
+var TK=["Gildas","Empanadas de picaña","Picaña brasileña","Croquetas de cecina","Torreznos","Tomate rosa con ventresca","Dorada a la brasa","Tarta de queso"];
+var tkh="";for(var r=0;r<2;r++)TK.forEach(function(t){tkh+="<span>"+t+"</span><b>✦</b>"});$("tk").innerHTML=tkh;
+// carta
+var C=[
+{t:"Gildas",i:[["Gilda de boquerones",3],["Gilda de anchoa",3],["Gilda de pulpo",3.5]]},
+{t:"Ensaladas",i:[["Tomate rosa con ventresca",16],["Ensaladilla rusa",12],["Ensalada de burrata",14]]},
+{t:"Para compartir",i:[["Torreznos",16.5],["Tortilla nexo",12],["Tiras de pollo (6 uds.)",8],["Patatas bravas",8],["Huevos rotos con jamón",14],["Croquetas de cecina (8 uds.)",12],["Croquetas de jamón (8 uds.)",10.5],["Alcachofas con jamón y huevo poché (ud.)",6.5]]},
+{t:"Empanadas",i:[["Empanada de entraña",4.5],["Empanada de picaña",5.5],["Empanada de costillas",4.5],["Empanadilla de gambas (2 uds.)",5.5],["Empanada gallega entera",18]]},
+{t:"Carnes",i:[["Milanesa de ternera",16],["Milanesa de pollo",13],["Picaña brasileña",24.5],["Lomo bajo",27.5],["Hamburguesa nexo",10.5]]},
+{t:"Del mar",i:[["Vieira a la plancha (ud.)",4],["Chipirones a la plancha",19.5],["Gambones crujientes (6 uds.)",16],["Gambones a la plancha",18],["Dorada a la brasa",25.5]]},
+{t:"Postres",i:[["Tarta de queso",5.5],["Brownie con helado",5.5],["Mousse de maracuyá",5.5],["Helado",5.5]]},
+{t:"Infantil",i:[["Espaguetis a la boloñesa",9],["Nuggets con patatas",9],["Mini burgers con patatas",9]]}];
+var Q={},cat=0,people=2;
+function key(a,b){return a+"-"+b}
+function row(a,b,it){var k=key(a,b),n=Q[k]||0;return '<div class="it"><span class="nm">'+it[0]+'</span><span class="dt"></span><span class="pr">'+eur(it[1])+'</span><span class="qty'+(n?"":" z")+'" data-k="'+k+'"><button data-d="-1">−</button><span>'+n+'</span><button data-d="1">+</button></span></div>'}
+function draw(){
+ var q=$("q").value.trim().toLowerCase(),h="";
+ if(q){C.forEach(function(c,a){c.i.forEach(function(it,b){if(it[0].toLowerCase().indexOf(q)>-1)h+=row(a,b,it)})});if(!h)h='<p class="note" style="grid-column:1/-1">Nada con ese nombre.</p>'}
+ else C[cat].i.forEach(function(it,b){h+=row(cat,b,it)});
+ $("panel").innerHTML=h;
+ var t="";C.forEach(function(c,a){t+='<button class="'+(a===cat&&!q?"a":"")+'" data-c="'+a+'">'+c.t+'</button>'});$("tabs").innerHTML=t;
+}
+$("tabs").onclick=function(e){var c=e.target.getAttribute("data-c");if(c!==null){cat=+c;$("q").value="";draw()}};
+$("q").oninput=draw;
+$("panel").onclick=function(e){var d=e.target.getAttribute("data-d");if(!d)return;var k=e.target.parentNode.getAttribute("data-k");Q[k]=Math.max(0,(Q[k]||0)+ +d);
+ var s=e.target.parentNode;s.querySelector("span").textContent=Q[k];s.classList.toggle("z",!Q[k]);upd()};
+function sel(){var o=[],tot=0,n=0;C.forEach(function(c,a){c.i.forEach(function(it,b){var q=Q[key(a,b)];if(q){o.push(q+"× "+it[0]);tot+=q*it[1];n+=q}})});return{o:o,tot:tot,n:n}}
+function upd(){var s=sel();$("bar").classList.toggle("o",s.n>0);$("bt").textContent=s.n+(s.n===1?" plato":" platos")+" · "+eur(s.tot);
+ var b=$("sum");if(s.n){b.style.display="block";b.innerHTML="<b>Tu mesa:</b> "+s.o.join(", ")+"<br><b>Total aprox.: "+eur(s.tot)+"</b> · ≈ "+eur(s.tot/people)+" por persona"}else b.style.display="none"}
+draw();
+// galería
+var gh="",alts=["Entrantes de Nexo","Ensalada de la casa","Tomate rosa","Jamón","Producto del mar a la plancha","Alcachofas","Tostas con huevo","Gildas y aceitunas","Jamón ibérico"];
+PH.forEach(function(p,i){gh+='<div data-i="'+i+'" role="img" aria-label="'+alts[i]+'" style="background-image:url('+im(p,700)+')"></div>'});$("gal").innerHTML=gh;
+var li=0;function lb(i){li=(i+PH.length)%PH.length;$("lb").querySelector("img").src=im(PH[li],1600);$("lb").classList.add("o")}
+$("gal").onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null)lb(+i)};
+$("lb").querySelector(".x").onclick=function(){$("lb").classList.remove("o")};
+$("lb").querySelector(".pv").onclick=function(){lb(li-1)};$("lb").querySelector(".nx").onclick=function(){lb(li+1)};
+document.addEventListener("keydown",function(e){if(!$("lb").classList.contains("o"))return;if(e.key==="Escape")$("lb").classList.remove("o");if(e.key==="ArrowLeft")lb(li-1);if(e.key==="ArrowRight")lb(li+1)});
+// horario
 var H={0:[10,17],1:[8,17],2:[8,24],3:[8,24],4:[8,24],5:[8,24],6:[10,24]};
 var DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 function fmt(h){return (h===24?"0":h)+":00"}
 function madrid(){var p=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var w={"dom":0,"lun":1,"mar":2,"mié":3,"jue":4,"vie":5,"sáb":6}[o.weekday.replace(".","").toLowerCase()];return{d:w,t:parseInt(o.hour)+parseInt(o.minute)/60}}
 (function(){
- var n=madrid(),h=H[n.d],on=n.t>=h[0]&&n.t<h[1],el=document.getElementById("open");
+ var n=madrid(),h=H[n.d],on=n.t>=h[0]&&n.t<h[1],el=$("open");
  el.className=on?"on":"off";
  el.querySelector("span").textContent=on?"Abierto ahora · hasta las "+fmt(h[1])+"h":"Cerrado ahora · hoy "+fmt(h[0])+"–"+fmt(h[1])+"h";
- var ul=document.getElementById("hrs");
- [1,2,3,4,5,6,0].forEach(function(d){var li=document.createElement("li");if(d===n.d)li.className="today";li.innerHTML="<span>"+DN[d]+"</span><span>"+fmt(H[d][0])+" – "+fmt(H[d][1])+"</span>";ul.appendChild(li)});
- var sel=document.getElementById("h");
- for(var t=13;t<=23;t++){[":00",":30"].forEach(function(m){var o=document.createElement("option");o.textContent=t+m;sel.appendChild(o)})}
- sel.value="21:00";
- var dd=document.getElementById("d");dd.min=new Date().toISOString().slice(0,10);
+ [1,2,3,4,5,6,0].forEach(function(d){var li=document.createElement("li");if(d===n.d)li.className="today";li.innerHTML="<span>"+DN[d]+"</span><span>"+fmt(H[d][0])+" – "+fmt(H[d][1])+"</span>";$("hrs").appendChild(li)});
+ var s=$("h");for(var t=13;t<=23;t++){[":00",":30"].forEach(function(m){var o=document.createElement("option");o.textContent=t+m;s.appendChild(o)})}
+ s.value="21:00";$("d").min=new Date().toISOString().slice(0,10);
 })();
-var c=2;document.getElementById("m").onclick=function(){c=Math.max(1,c-1);document.getElementById("c").textContent=c};
-document.getElementById("p").onclick=function(){c=Math.min(20,c+1);document.getElementById("c").textContent=c};
-document.getElementById("f").onsubmit=function(e){e.preventDefault();
- var d=new Date(document.getElementById("d").value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
- var msg="Hola Nexo! Soy "+document.getElementById("n").value+". Quisiera reservar mesa para "+c+" persona"+(c>1?"s":"")+" el "+d+" a las "+document.getElementById("h").value+". ¿Tenéis disponibilidad? Gracias";
+$("m").onclick=function(){people=Math.max(1,people-1);$("c").textContent=people;upd()};
+$("p").onclick=function(){people=Math.min(20,people+1);$("c").textContent=people;upd()};
+$("f").onsubmit=function(e){e.preventDefault();
+ var d=new Date($("d").value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}),s=sel();
+ var msg="Hola Nexo! Soy "+$("n").value+". Quisiera reservar mesa para "+people+" persona"+(people>1?"s":"")+" el "+d+" a las "+$("h").value+"."+(s.n?" Nos apetece pedir: "+s.o.join(", ")+" (unos "+eur(s.tot)+")."+"":"")+" ¿Tenéis disponibilidad? Gracias";
  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")};
-[["5",32],["4",1],["3",1],["2",0],["1",4]].forEach(function(r){var d=document.createElement("div");d.innerHTML=r[0]+"★<b><i data-w='"+(r[1]/38*100)+"'></i></b>"+r[1];document.getElementById("bars").appendChild(d)});
-var q=document.querySelectorAll("#rv blockquote"),dots=document.getElementById("dots"),k=0,tm;
+// carrusel
+var q=document.querySelectorAll("#rv blockquote"),dots=$("dots"),k=0,tm;
 q.forEach(function(_,i){var b=document.createElement("button");b.onclick=function(){go(i)};dots.appendChild(b)});
-function go(i){k=i;q.forEach(function(x,j){x.classList.toggle("a",j===i);dots.children[j].classList.toggle("a",j===i)});clearInterval(tm);tm=setInterval(function(){go((k+1)%q.length)},6000)}
+function go(i){k=i;q.forEach(function(x,j){x.classList.toggle("a",j===i);dots.children[j].classList.toggle("a",j===i)});clearInterval(tm);tm=setInterval(function(){go((k+1)%q.length)},6500)}
 go(0);
-var nav=document.getElementById("nav");addEventListener("scroll",function(){nav.classList.toggle("s",scrollY>40)});
-document.getElementById("burger").onclick=function(){document.getElementById("menu").classList.toggle("o")};
-document.querySelectorAll("#menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("o")}});
-function rv(){document.querySelectorAll(".rev:not(.v)").forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight*0.92){x.classList.add("v");x.querySelectorAll("[data-w]").forEach(function(i){i.style.width=i.dataset.w+"%"})}})}
+// scroll
+var nav=$("nav");addEventListener("scroll",function(){nav.classList.toggle("s",scrollY>40)});
+$("burger").onclick=function(){$("menu").classList.toggle("o")};
+document.querySelectorAll("#menu a").forEach(function(a){a.onclick=function(){$("menu").classList.remove("o")}});
+function count(el){var to=parseFloat(el.dataset.c),d=+el.dataset.d,t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(d).replace(".",",");if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+function rv(){document.querySelectorAll(".rev:not(.v)").forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight*0.92){x.classList.add("v");x.querySelectorAll("[data-c]").forEach(count)}})}
 addEventListener("scroll",rv);addEventListener("resize",rv);rv();setTimeout(rv,300);
 </script>
 </body>
