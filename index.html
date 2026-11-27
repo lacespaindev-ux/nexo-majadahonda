@@ -257,7 +257,7 @@ var PH=["07fde8fc-20b7-42af-a516-5ff28811c0ea","b5d54fcf-47d1-423b-bf67-d30bc27a
 function eur(n){return n.toFixed(2).replace(".",",").replace(",00","")+" €"}
 var $=function(i){return document.getElementById(i)};
 // hero slides
-var HS=[2,0,6,8],sl=[];
+var HS=[3,8,2,0],sl=[];
 HS.forEach(function(i,k){var d=document.createElement("div");d.className="sl"+(k?"":" a");d.style.backgroundImage="url("+im(PH[i],1600)+")";$("slides").appendChild(d);sl.push(d)});
 var si=0;setInterval(function(){sl[si].classList.remove("a");si=(si+1)%sl.length;sl[si].classList.add("a")},6500);
 $("mph").style.backgroundImage="url("+im(PH[1],900)+")";
