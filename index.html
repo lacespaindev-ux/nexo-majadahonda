@@ -109,6 +109,228 @@ footer .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:
 
 <section class="sec" id="lugar">
  <div class="wrap">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo Majadahonda · Restaurante & Lounge Bar</title>
+<meta name="description" content="Nexo Majadahonda, restaurante y lounge bar en C. Salvador Dalí 7. Menú del día, carta, copas y cenas. Reserva tu mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2b2519;--bg2:#352e20;--card:#3d3525;--gold:#d4b46a;--gold2:#a98b45;--txt:#f1e9d6;--mut:#b9ad90}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;transition:.3s}
+nav.s{background:rgba(43,37,25,.94);backdrop-filter:blur(8px);box-shadow:0 2px 20px #0006}
+nav .logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-style:italic;color:var(--gold);letter-spacing:.08em}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+nav ul a:hover{color:var(--gold)}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:12px 28px;border-radius:40px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;background:none;font-family:inherit;transition:.25s}
+.btn:hover,.btn.f{background:var(--gold);color:#2b2519}
+.btn.f:hover{background:#e6cb88}
+#burger{display:none;background:none;border:0;color:var(--gold);font-size:1.9rem;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 22px 60px;position:relative;background:radial-gradient(ellipse at 50% 30%,#4a3f29 0%,var(--bg) 70%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,#d4b46a08 46px 47px);pointer-events:none}
+.hero .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(5.5rem,22vw,10rem);line-height:1;color:var(--gold);letter-spacing:.04em;text-shadow:0 6px 40px #0008;animation:in 1.4s both}
+.hero h1{font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:14px;font-weight:400;animation:in 1.4s .3s both}
+.hero p.t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,4.4vw,2.6rem);margin:26px 0 34px;max-width:680px;animation:in 1.4s .5s both}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:in 1.4s .7s both}
+@keyframes in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#open{display:inline-flex;align-items:center;gap:9px;margin-top:34px;font-size:.85rem;letter-spacing:.1em;padding:8px 18px;border-radius:30px;background:#0003;animation:in 1.4s .9s both}
+#open i{width:9px;height:9px;border-radius:50%;background:#888}
+#open.on i{background:#6fcf6f;box-shadow:0 0 10px #6fcf6f;animation:p 1.6s infinite}
+#open.off i{background:#d9695f}
+@keyframes p{50%{opacity:.35}}
+section{padding:92px 0}
+.sec h2{font-size:clamp(2rem,5vw,3.1rem);text-align:center;color:var(--gold)}
+.sec .sub{text-align:center;color:var(--mut);margin:8px auto 46px;max-width:540px}
+.line{width:60px;height:1px;background:var(--gold);margin:16px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid #d4b46a22;border-radius:14px;padding:30px 26px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .ic{font-size:2rem;margin-bottom:10px}
+.card h3{font-size:1.5rem;color:var(--gold);margin-bottom:6px}
+.card p{color:var(--mut);font-size:.95rem}
+.alt{background:var(--bg2)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.about img{width:100%;border-radius:14px;box-shadow:0 20px 50px #0007;aspect-ratio:3/4;object-fit:cover;object-position:center 40%}
+.about p{color:var(--mut);margin-bottom:16px}
+.about h2{text-align:left}
+.rating{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.big{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--gold);line-height:1}
+.stars{color:var(--gold);letter-spacing:4px}
+.bars{min-width:240px}
+.bars div{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--mut);margin:3px 0}
+.bars b{flex:1;height:7px;background:#0004;border-radius:5px;overflow:hidden}
+.bars b i{display:block;height:100%;width:0;background:var(--gold);transition:width 1.4s}
+.rv{position:relative;min-height:190px;max-width:720px;margin:0 auto;text-align:center}
+.rv blockquote{position:absolute;inset:0;opacity:0;transition:opacity .8s;font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.8rem);font-style:italic}
+.rv blockquote.a{opacity:1}
+.rv cite{display:block;margin-top:16px;font-family:'Outfit';font-size:.8rem;font-style:normal;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.dots{display:flex;justify-content:center;gap:9px;margin-top:10px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:#d4b46a44;cursor:pointer}
+.dots button.a{background:var(--gold)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+form{background:var(--card);border:1px solid #d4b46a33;border-radius:16px;padding:30px}
+label{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+input,select{width:100%;background:#0003;border:1px solid #d4b46a44;border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;color-scheme:dark}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.3rem;cursor:pointer}
+.step span{font-family:'Cormorant Garamond',serif;font-size:2rem;min-width:36px;text-align:center}
+form .btn{width:100%;margin-top:22px;text-align:center}
+.hours li{display:flex;justify-content:space-between;list-style:none;padding:10px 0;border-bottom:1px solid #d4b46a22}
+.hours li.today{color:var(--gold);font-weight:500}
+iframe{width:100%;height:340px;border:0;border-radius:14px;filter:grayscale(.6) invert(.9) hue-rotate(160deg) contrast(.9);margin-top:24px}
+footer{text-align:center;padding:44px 22px;color:var(--mut);font-size:.85rem;border-top:1px solid #d4b46a22}
+footer .logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--gold)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 6px 20px #0006}
+.rev{opacity:0;transform:translateY(30px);transition:1s}
+.rev.v{opacity:1;transform:none}
+@media(max-width:800px){
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(43,37,25,.97);padding:20px 22px;gap:16px}
+ nav ul.o{display:flex}#burger{display:block}
+ .about,.res{grid-template-columns:1fr}.about img{aspect-ratio:4/3}.about h2{text-align:center}
+ .rv{min-height:250px}
+}
+</style>
+</head>
+<body>
+<nav id="nav">
+ <a href="#top" class="logo">nexo</a>
+ <button id="burger" aria-label="Menú">☰</button>
+ <ul id="menu">
+  <li><a href="#lugar">El local</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#contacto">Dónde</a></li>
+ </ul>
+</nav>
+
+<header class="hero" id="top">
+ <div class="logo">nexo</div>
+ <h1>Majadahonda · Restaurante &amp; Lounge Bar</h1>
+ <p class="t">Donde los sabores se encuentran</p>
+ <div class="cta"><a class="btn f" href="#reservas">Reservar mesa</a><a class="btn" href="#lugar">Descubre Nexo</a></div>
+ <div id="open"><i></i><span>Comprobando horario…</span></div>
+</header>
+
+<section class="sec" id="lugar">
+ <div class="wrap">
+  <h2>Cocina, copas y buen ambiente</h2><div class="line"></div>
+  <p class="sub">Un rincón en Majadahonda para comer, cenar o tomar algo, con trato cercano.</p>
+  <div class="grid">
+   <div class="card rev"><div class="ic">🍽️</div><h3>Menú del día</h3><p>Elaborado con ingredientes frescos y de temporada, de lunes a viernes.</p></div>
+   <div class="card rev"><div class="ic">🥩</div><h3>Carta</h3><p>De la picaña al plato del día: producto cuidado y raciones generosas.</p></div>
+   <div class="card rev"><div class="ic">🍸</div><h3>Lounge bar</h3><p>Copas y gin-tonics para alargar la sobremesa o empezar la noche.</p></div>
+   <div class="card rev"><div class="ic">👯</div><h3>Cenas en grupo</h3><p>Celebraciones y cenas con amigas o familia: reserva y nosotros nos encargamos.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="alt sec">
+ <div class="wrap about">
+  <img class="rev" alt="Interior de Nexo" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R5iuVl8g8jpMS2ErPT-YVAYfaXaYpQ4Rkdq9W9GOF0c4eNWT_oDKFGDVtsrFGkkfWqOjeeN2X2pESXxaZfU1O02iOKkSJSEcLYctQRRAeC0cYSFLnfrRuVP86TWYSe6pHsq0yxJFWF3YOW=w900">
+  <div class="rev">
+   <h2>Hecho con cariño</h2><div class="line" style="margin-left:0"></div>
+   <p>Nexo es un restaurante familiar de Majadahonda llevado por mujeres. Aquí lo importante es que te sientas como en casa.</p>
+   <p>Quienes nos visitan lo dicen mejor que nadie: se nota la dedicación en cada detalle, de la cocina al servicio.</p>
+   <a class="btn" href="#opiniones">Lo que dicen de nosotros</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="opiniones">
+ <div class="wrap">
+  <h2>Opiniones</h2><div class="line"></div>
+  <div class="rating rev">
+   <div style="text-align:center"><div class="big">4,5</div><div class="stars">★★★★★</div><small>38 reseñas en Google</small></div>
+   <div class="bars" id="bars"></div>
+  </div>
+  <div class="rv" id="rv">
+   <blockquote class="a">“Una cena de 10. La atención fue fabulosa, la comida muy rica y el ambiente perfecto. Los dueños, encantadores y muy atentos.”<cite>Paloma S. · Google</cite></blockquote>
+   <blockquote>“La comida estupenda, el servicio súper amable, especialmente Dani. Muy recomendable para comer bien y estar a gusto.”<cite>Fuensanta M. · Google</cite></blockquote>
+   <blockquote>“Con el descuento la calidad-precio es muy buena. La comida está bastante bien y los platos son de buen tamaño.”<cite>Luis Miguel M. · Google</cite></blockquote>
+   <blockquote>“Se nota el cariño y la dedicación que ponen en cada detalle.”<cite>Cliente · Google</cite></blockquote>
+  </div>
+  <div class="dots" id="dots"></div>
+ </div>
+</section>
+
+<section class="alt sec" id="reservas">
+ <div class="wrap">
+  <h2>Reserva tu mesa</h2><div class="line"></div>
+  <p class="sub">Rellena y te abrimos WhatsApp con el mensaje listo. O reserva en TheFork.</p>
+  <div class="res">
+   <form id="f" class="rev">
+    <label>Nombre</label><input id="n" placeholder="Tu nombre" required>
+    <div class="row"><div><label>Fecha</label><input id="d" type="date" required></div>
+    <div><label>Hora</label><select id="h"></select></div></div>
+    <label>Personas</label>
+    <div class="step"><button type="button" id="m">−</button><span id="c">2</span><button type="button" id="p">+</button></div>
+    <button class="btn f" type="submit">Reservar por WhatsApp</button>
+    <a class="btn" style="width:100%;margin-top:12px;text-align:center" target="_blank" rel="noopener" href="https://thefork.es/restaurante/restaurante-nexo-majadahonda-r869837">Reservar en TheFork</a>
+   </form>
+   <div class="rev">
+    <h3 style="font-size:1.7rem;color:var(--gold);margin-bottom:8px">Horario</h3>
+    <ul class="hours" id="hrs"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="contacto">
+ <div class="wrap" style="text-align:center">
+  <h2>Dónde estamos</h2><div class="line"></div>
+  <p>C. Salvador Dalí, 7 · 28222 Majadahonda (Madrid)</p>
+  <p style="margin:10px 0 20px"><a href="tel:+34681877248" style="color:var(--gold)">681 87 72 48</a> · <a href="mailto:info@nexo-restaurante.com" style="color:var(--gold)">info@nexo-restaurante.com</a></p>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Restaurante+Nexo+Majadahonda,+Calle+Salvador+Dali+7,+Majadahonda">Cómo llegar</a>
+  <iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Restaurante+Nexo+Majadahonda,+Calle+Salvador+Dali+7,+Majadahonda&output=embed"></iframe>
+ </div>
+</section>
+
+<footer><div class="logo">nexo</div><p>Restaurante &amp; Lounge Bar · Majadahonda</p><p style="margin-top:10px;font-size:.75rem">Propuesta de web de muestra · Lace</p></footer>
+<a class="fab" target="_blank" rel="noopener" href="https://wa.me/34681877248" aria-label="WhatsApp">💬</a>
+
+<script>
+var WA="34681877248";
+var H={0:[10,17],1:[8,17],2:[8,24],3:[8,24],4:[8,24],5:[8,24],6:[10,24]};
+var DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+function fmt(h){return (h===24?"0":h)+":00"}
+function madrid(){var p=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});var w={"dom":0,"lun":1,"mar":2,"mié":3,"jue":4,"vie":5,"sáb":6}[o.weekday.replace(".","").toLowerCase()];return{d:w,t:parseInt(o.hour)+parseInt(o.minute)/60}}
+(function(){
+ var n=madrid(),h=H[n.d],on=n.t>=h[0]&&n.t<h[1],el=document.getElementById("open");
+ el.className=on?"on":"off";
+ el.querySelector("span").textContent=on?"Abierto ahora · hasta las "+fmt(h[1])+"h":"Cerrado ahora · hoy "+fmt(h[0])+"–"+fmt(h[1])+"h";
+ var ul=document.getElementById("hrs");
+ [1,2,3,4,5,6,0].forEach(function(d){var li=document.createElement("li");if(d===n.d)li.className="today";li.innerHTML="<span>"+DN[d]+"</span><span>"+fmt(H[d][0])+" – "+fmt(H[d][1])+"</span>";ul.appendChild(li)});
+ var sel=document.getElementById("h");
+ for(var t=13;t<=23;t++){[":00",":30"].forEach(function(m){var o=document.createElement("option");o.textContent=t+m;sel.appendChild(o)})}
+ sel.value="21:00";
+ var dd=document.getElementById("d");dd.min=new Date().toISOString().slice(0,10);
+})();
+var c=2;document.getElementById("m").onclick=function(){c=Math.max(1,c-1);document.getElementById("c").textContent=c};
+document.getElementById("p").onclick=function(){c=Math.min(20,c+1);document.getElementById("c").textContent=c};
+document.getElementById("f").onsubmit=function(e){e.preventDefault();
+ var d=new Date(document.getElementById("d").value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+ var msg="Hola Nexo! Soy "+document.getElementById("n").value+". Quisiera reservar mesa para "+c+" persona"+(c>1?"s":"")+" el "+d+" a las "+document.getElementById("h").value+". ¿Tenéis disponibilidad? Gracias";
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank")};
+[["5",32],["4",1],["3",1],["2",0],["1",4]].forEach(function(r){var d=document.createElement("div");d.innerHTML=r[0]+"★<b><i data-w='"+(r[1]/38*100)+"'></i></b>"+r[1];document.getElementById("bars").appendChild(d)});
+var q=document.querySelectorAll("#rv blockquote"),dots=document.getElementById("dots"),k=0,tm;
+q.forEach(function(_,i){var b=document.createElement("button");b.onclick=function(){go(i)};dots.appendChild(b)});
+function go(i){k=i;q.forEach(function(x,j){x.classList.toggle("a",j===i);dots.children[j].classList.toggle("a",j===i)});clearInterval(tm);tm=setInterval(function(){go((k+1)%q.length)},6000)}
+go(0);
+var nav=document.getElementById("nav");addEventListener("scroll",function(){nav.classList.toggle("s",scrollY>40)});
+document.getElementById("burger").onclick=function(){document.getElementById("menu").classList.toggle("o")};
+document.querySelectorAll("#menu a").forEach(function(a){a.onclick=function(){document.getElementById("menu").classList.remove("o")}});
+function rv(){document.querySelectorAll(".rev:not(.v)").forEach(function(x){var r=x.getBoundingClientRect();if(r.top<innerHeight*0.92){x.classList.add("v");x.querySelectorAll("[data-w]").forEach(function(i){i.style.width=i.dataset.w+"%"})}})}
+addEventListener("scroll",rv);addEventListener("resize",rv);rv();setTimeout(rv,300);
+</script>
+</body>
+</html>
   <h2>Cocina, copas y buen ambiente</h2><div class="line"></div>
   <p class="sub">Un rincón en Majadahonda para comer, cenar o tomar algo, con trato cercano.</p>
   <div class="grid">
