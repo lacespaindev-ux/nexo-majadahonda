@@ -107,8 +107,8 @@ section{padding:96px 0}
 .res{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
 form{background:var(--card);border:1px solid #d9b96e33;border-radius:18px;padding:30px}
 label{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
-input,select{width:100%;background:#0003;border:1px solid #d9b96e44;border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;color-scheme:dark}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select{width:100%;min-width:0;max-width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;min-height:46px;background:#0003;border:1px solid #d9b96e44;border-radius:10px;padding:12px 14px;color:var(--txt);font:inherit;color-scheme:dark}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row>div{min-width:0}
 .step{display:flex;align-items:center;gap:14px}
 .step button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.3rem;cursor:pointer}
 .step span{font-family:'Cormorant Garamond',serif;font-size:2rem;min-width:36px;text-align:center}
@@ -156,7 +156,8 @@ footer .lg{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2.
  .gal div:nth-child(1){grid-column:span 2;grid-row:span 2}.gal div:nth-child(7){grid-column:span 1}.gal div:nth-child(4){grid-row:span 1}
  .rv{min-height:270px}
  .tabs{justify-content:flex-start;flex-wrap:nowrap}
- .fab{bottom:84px}
+ #bar{bottom:84px;transform:translate(-50%,240px)}#bar.o{transform:translate(-50%,0)}
+ .row{grid-template-columns:1fr;gap:0}
 }
 </style>
 </head>
