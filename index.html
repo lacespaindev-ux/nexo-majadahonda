@@ -313,7 +313,7 @@ function upd(){var s=sel();$("bar").classList.toggle("o",s.n>0);$("bt").textCont
  var b=$("sum");if(s.n){b.style.display="block";b.innerHTML="<b>Tu mesa:</b> "+s.o.join(", ")+"<br><b>Total aprox.: "+eur(s.tot)+"</b> · ≈ "+eur(s.tot/people)+" por persona"}else b.style.display="none"}
 draw();
 // galería slider
-var CAP=["Entrantes","Ensalada de la casa","Tomate rosa","Jamón al corte","Del mar a la plancha","Alcachofas","Tostas con huevo","Gildas y aceitunas","Jamón ibérico"],gi=0,gtm,N=PH.length,st=$("stage"),th=$("thumbs"),sh="",tb="";
+var CAP=["Para empezar","Cocina de Nexo","Tomate rosa","Jamón al corte","Cocina de Nexo","Para compartir","Para compartir","Para picar","Jamón ibérico"],gi=0,gtm,N=PH.length,st=$("stage"),th=$("thumbs"),sh="",tb="";
 PH.forEach(function(p,i){sh+='<div class="sd"><div class="bg" style="background-image:url('+im(p,500)+')"></div><img alt="'+CAP[i]+'" '+(i?'loading="lazy" ':'')+'src="'+im(p,1400)+'"></div>';tb+='<button data-i="'+i+'" style="background-image:url('+im(p,160)+')" aria-label="'+CAP[i]+'"></button>'});
 st.innerHTML=sh;th.innerHTML=tb;
 function show(i){gi=(i+N)%N;[].forEach.call(st.children,function(x,j){x.classList.toggle("a",j===gi)});[].forEach.call(th.children,function(x,j){x.classList.toggle("a",j===gi)});
